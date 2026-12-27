@@ -455,6 +455,13 @@
             <p class="app-value" id="moneyValue">A simple budget app for spending and income.</p>
             <span class="app-link" id="moneyLink">View app →</span>
           </a>
+
+          <a class="app-card reveal" style="--delay:.40s" id="offCard" href="./off-days.html">
+            <span class="app-tag" id="offTag">Calendar</span>
+            <h3>Off Days</h3>
+            <p class="app-value" id="offValue">See your days off and next working day in Seoul time.</p>
+            <span class="app-link" id="offLink">View app →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -463,6 +470,7 @@
   <footer class="site-footer">
     <div class="container">
       <p>© <span id="year"></span> Lena Yoo</p>
+      <p><a id="websitePrivacyLink" href="./website-privacy.html">Website privacy</a></p>
     </div>
   </footer>
 
@@ -491,7 +499,11 @@
         waterLink: "앱 보기 →",
         moneyTag: "가계부",
         moneyValue: "지출과 수입을 가볍게 적는 심플한 가계부 앱.",
-        moneyLink: "앱 보기 →"
+        moneyLink: "앱 보기 →",
+        offTag: "달력",
+        offValue: "서울 시간 기준으로 휴무일과 다음 근무일을 확인하세요.",
+        offLink: "앱 보기 →",
+        websitePrivacyLink: "웹사이트 개인정보 안내"
       },
       ja: {
         heroTitle: "Very Days",
@@ -516,7 +528,11 @@
         waterLink: "アプリを見る →",
         moneyTag: "家計簿",
         moneyValue: "支出と収入を軽やかに記録するシンプルな家計簿アプリ。",
-        moneyLink: "アプリを見る →"
+        moneyLink: "アプリを見る →",
+        offTag: "カレンダー",
+        offValue: "ソウル時間で休日と次の出勤日を確認。",
+        offLink: "アプリを見る →",
+        websitePrivacyLink: "ウェブサイトのプライバシー"
       },
       en: {
         heroTitle: "Very Days",
@@ -541,7 +557,11 @@
         waterLink: "View app →",
         moneyTag: "Budget",
         moneyValue: "A simple budget app for spending and income.",
-        moneyLink: "View app →"
+        moneyLink: "View app →",
+        offTag: "Calendar",
+        offValue: "See your days off and next working day in Seoul time.",
+        offLink: "View app →",
+        websitePrivacyLink: "Website privacy"
       }
     };
 
@@ -568,7 +588,11 @@
       "waterLink",
       "moneyTag",
       "moneyValue",
-      "moneyLink"
+      "moneyLink",
+      "offTag",
+      "offValue",
+      "offLink",
+      "websitePrivacyLink"
     ];
 
     const els = Object.fromEntries(
@@ -579,6 +603,10 @@
 
     function setLang(lang){
       const c = copy[lang];
+      const offCard = document.getElementById("offCard");
+      offCard.href = `./off-days.html?lang=${lang}`;
+      const websitePrivacyLink = document.getElementById("websitePrivacyLink");
+      websitePrivacyLink.href = `./website-privacy.html?lang=${lang}`;
 
       ids.forEach((id) => {
         els[id].textContent = c[id];
